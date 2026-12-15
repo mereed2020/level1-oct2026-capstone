@@ -1,0 +1,45 @@
+/* Shared character-site stylesheet. Implementation pending for Week 8. */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #182033;
+    color: #F6F0E4;
+    font-family: Georgia, serif;
+}
+
+h1 {
+    color: #C99A50;
+}
+
+h2 {
+    color: #C99A50;
+}
+
+h3 {
+    color: #C99A50;
+}
+
+nav {
+    background-color: #252B38;
+}
+
+section {
+    background-color: #252B38;
+}
+
+input {
+    background-color: #182033;
+    color: #F6F0E4;
+    border: 1px solid #C99A50;
+}
+
+button {
+    background-color: #55456F;
+    color: #F6F0E4;
+    border: 1px solid #C99A50;
+}
+
+button:hover {
+    background-color: #C99A50;
+    color: #182033;
+}
