@@ -1,203 +1,220 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
 
     <title>Interact with Oliver</title>
 
-    <link rel="stylesheet" href="./css/style.css">
-    <script src="./js/script.js" defer></script>
-</head>
+    <link
+      rel="stylesheet"
+      href="./css/style.css"
+    />
+    <script
+      src="./js/script.js"
+      defer
+    ></script>
+  </head>
 
-<body>
-
+  <body>
     <header class="site-header">
+      <div class="site-emblem">⚙</div>
 
-        <div class="site-emblem">⚙</div>
+      <h1 class="site-title">The Keeper of Lost Minutes</h1>
 
-        <h1 class="site-title">The Keeper of Lost Minutes</h1>
-
-        <nav class="site-nav">
-            <a href="./index.html">About</a>
-            <a href="./story.html">Story</a>
-            <a href="./interactive.html" class="active">Interactive</a>
-        </nav>
-
+      <nav class="site-nav">
+        <a href="./index.html">About</a>
+        <a href="./story.html">Story</a>
+        <a
+          href="./interactive.html"
+          class="active"
+          >Interactive</a
+        >
+      </nav>
     </header>
 
     <main>
+      <div class="about-panel interaction-panel">
+        <h1>Enter Oliver's World</h1>
 
-        <div class="about-panel interaction-panel">
-
-            <h1>Enter Oliver's World</h1>
-
-            <div class="title-divider">
-                <span>⚙</span>
-            </div>
-
-            <p class="about-subtitle">
-                Every lost moment has a story.
-                Oliver needs your help to uncover
-                the secrets of his mysterious pocket watch.
-            </p>
-
-            <section class="visitor-section">
-
-                <h2>A Message from Oliver</h2>
-
-                <p>
-                    Welcome, traveler! I am Oliver Tickworth.
-                    I discovered an ancient pocket watch hidden
-                    inside an abandoned workshop. It holds the
-                    power to reveal forgotten moments, but its
-                    secrets are not easily uncovered.
-                </p>
-
-                <p>
-                    Before we continue, I wonder how much
-                    of my story you have discovered.
-                </p>
-
-            </section>
-
-            <section class="memory-section">
-
-                <h2>1. Confirm Your Name</h2>
-
-                <p id="nameQuestion">
-                    Your name is [Visitor Name], correct?
-                </p>
-
-                <div class="memory-choices">
-
-                    <div class="memory-option">
-                        <input type="radio" id="nameTrue"
-                            name="nameAnswer" value="true">
-                        <label for="nameTrue">Yes</label>
-                    </div>
-
-                    <div class="memory-option">
-                        <input type="radio" id="nameFalse"
-                            name="nameAnswer" value="false">
-                        <label for="nameFalse">No</label>
-                    </div>
-
-                </div>
-
-            </section>
-
-            <section class="memory-section">
-
-                <h2>2. Confirm Your Age</h2>
-
-                <p id="ageQuestion">
-                    You entered [Visitor Age] years old, correct?
-                </p>
-
-                <div class="memory-choices">
-
-                    <div class="memory-option">
-                        <input type="radio" id="ageTrue"
-                            name="ageAnswer" value="true">
-                        <label for="ageTrue">Yes</label>
-                    </div>
-
-                    <div class="memory-option">
-                        <input type="radio" id="ageFalse"
-                            name="ageAnswer" value="false">
-                        <label for="ageFalse">No</label>
-                    </div>
-
-                </div>
-
-                <p id="visitorTime"></p>
-
-            </section>
-
-            <section class="memory-section">
-
-                <h2>3. A Question About My Story</h2>
-
-                <p id="storyQuestion">
-                    Where did I discover the mysterious pocket watch?
-                </p>
-
-                <div class="memory-choices" id="storyChoices"></div>
-
-            </section>
-
-            <section class="memory-section">
-
-                <h2>4. A Bonus Memory</h2>
-
-                <p id="bonusQuestion">
-                    Oliver has one more mystery for you.
-                    Are you ready to uncover another part of his story?
-                </p>
-
-                <div id="bonusChoices" class="memory-choices"></div>
-
-            </section>
-
-            <section class="journey-section">
-
-                <h2>Your Final Score</h2>
-
-                <p id="finalScore">0 / 5 Points</p>
-
-                <p id="finalMessage">
-                    Complete the questions to discover what Oliver has to say.
-                </p>
-
-                <button type="button" class="continue-button" id="finishJourney">
-                    Finish Your Journey →
-                </button>
-                <div id="resultsPopup" class="results-popup" hidden>
-
-    <div class="results-box">
-
-        <h2>Oliver's Final Message</h2>
-
-        <p id="resultsScore"></p>
-
-        <p id="resultsTime"></p>
-
-        <p id="resultsAge"></p>
-
-        <p id="resultsMessage"></p>
-
-<div class="results-buttons">
-
-    <div class="result-choice">
-        <p>Return to the About page and begin the journey again.</p>
-        <button type="button" class="continue-button" id="reverseTime">
-            Reverse Time
-        </button>
-    </div>
-
-    <div class="result-choice">
-        <p>Leave the story and travel to Google.</p>
-        <button type="button" class="continue-button" id="leaveWorld">
-            Leave Oliver's World
-        </button>
-    </div>
-
-</div>
-
-    </div>
-
-</div>
-
-            </section>
-
+        <div class="title-divider">
+          <span>⚙</span>
         </div>
 
-    </main>
-<footer>© 2026 The Keeper of Lost Minutes. All rights reserved.
+        <p class="about-subtitle">
+          Every lost moment has a story. Oliver needs your help to uncover the
+          secrets of his mysterious pocket watch.
+        </p>
 
-All fictional characters, stories, and artwork featured on this website were created or AI-generated with assistance from ChatGPT (OpenAI). Appropriate credit is provided for AI-generated content and artwork.</footer>
-</body>
+        <section class="visitor-section">
+          <h2>A Message from Oliver</h2>
+
+          <p>
+            Welcome, traveler! I am Oliver Tickworth. I discovered an ancient
+            pocket watch hidden inside an abandoned workshop. It holds the power
+            to reveal forgotten moments, but its secrets are not easily
+            uncovered.
+          </p>
+
+          <p>
+            Before we continue, I wonder how much of my story you have
+            discovered.
+          </p>
+        </section>
+
+        <section class="memory-section">
+          <h2>1. Confirm Your Name</h2>
+
+          <p id="nameQuestion">Your name is [Visitor Name], correct?</p>
+
+          <div class="memory-choices">
+            <div class="memory-option">
+              <input
+                type="radio"
+                id="nameTrue"
+                name="nameAnswer"
+                value="true"
+              />
+              <label for="nameTrue">Yes</label>
+            </div>
+
+            <div class="memory-option">
+              <input
+                type="radio"
+                id="nameFalse"
+                name="nameAnswer"
+                value="false"
+              />
+              <label for="nameFalse">No</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="memory-section">
+          <h2>2. Confirm Your Age</h2>
+
+          <p id="ageQuestion">You entered [Visitor Age] years old, correct?</p>
+
+          <div class="memory-choices">
+            <div class="memory-option">
+              <input
+                type="radio"
+                id="ageTrue"
+                name="ageAnswer"
+                value="true"
+              />
+              <label for="ageTrue">Yes</label>
+            </div>
+
+            <div class="memory-option">
+              <input
+                type="radio"
+                id="ageFalse"
+                name="ageAnswer"
+                value="false"
+              />
+              <label for="ageFalse">No</label>
+            </div>
+          </div>
+
+          <p id="visitorTime"></p>
+        </section>
+
+        <section class="memory-section">
+          <h2>3. A Question About My Story</h2>
+
+          <p id="storyQuestion">
+            Where did I discover the mysterious pocket watch?
+          </p>
+
+          <div
+            class="memory-choices"
+            id="storyChoices"
+          ></div>
+        </section>
+
+        <section class="memory-section">
+          <h2>4. A Bonus Memory</h2>
+
+          <p id="bonusQuestion">
+            Oliver has one more mystery for you. Are you ready to uncover
+            another part of his story?
+          </p>
+
+          <div
+            id="bonusChoices"
+            class="memory-choices"
+          ></div>
+        </section>
+
+        <section class="journey-section">
+          <h2>Your Final Score</h2>
+
+          <p id="finalScore">0 / 5 Points</p>
+
+          <p id="finalMessage">
+            Complete the questions to discover what Oliver has to say.
+          </p>
+
+          <button
+            type="button"
+            class="continue-button"
+            id="finishJourney"
+          >
+            Finish Your Journey →
+          </button>
+          <div
+            id="resultsPopup"
+            class="results-popup"
+            hidden
+          >
+            <div class="results-box">
+              <h2>Oliver's Final Message</h2>
+
+              <p id="resultsScore"></p>
+
+              <p id="resultsTime"></p>
+
+              <p id="resultsAge"></p>
+
+              <p id="resultsMessage"></p>
+
+              <div class="results-buttons">
+                <div class="result-choice">
+                  <p>Return to the About page and begin the journey again.</p>
+                  <button
+                    type="button"
+                    class="continue-button"
+                    id="reverseTime"
+                  >
+                    Reverse Time
+                  </button>
+                </div>
+
+                <!-- <div class="result-choice">
+                  <p>Leave the story and travel to Google.</p>
+                  <button
+                    type="button"
+                    class="continue-button"
+                    id="leaveWorld"
+                  >
+                    Leave Oliver's World
+                  </button>
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      © 2026 The Keeper of Lost Minutes. All rights reserved. All fictional
+      characters, stories, and artwork featured on this website were created or
+      AI-generated with assistance from ChatGPT (OpenAI). Appropriate credit is
+      provided for AI-generated content and artwork.
+    </footer>
+  </body>
 </html>

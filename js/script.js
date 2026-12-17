@@ -25,17 +25,17 @@ if (visitorForm) {
   });
 }
 if (ageInput) {
-// Load previously entered age
+  // Load previously entered age
   ageInput.value = sessionStorage.getItem("visitorAge") || "";
 
   ageInput.addEventListener("input", function () {
     const age = Number(ageInput.value);
 
     if (age > 0) {
-// Save the visitor's age
+      // Save the visitor's age
       sessionStorage.setItem("visitorAge", age);
 
-// Start timer only if it has not started already
+      // Start timer only if it has not started already
       if (!sessionStorage.getItem("startTime")) {
         sessionStorage.setItem("startTime", Date.now());
       }
