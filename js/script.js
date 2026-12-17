@@ -409,8 +409,8 @@ if (finishButton) {
 // Return to the About page and reset the timer
 if (reverseTime) {
   reverseTime.addEventListener("click", function () {
-    // Reset the timer to the current time
-    sessionStorage.setItem("startTime", Date.now());
+    // Reset the timer to the current time and resets name and age.
+    sessionStorage.clear();
 
     // Return to the About page
     window.location.href = "./index.html";

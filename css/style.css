@@ -63,7 +63,7 @@ p {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  width: 70%;
+  width: 76%;
   max-width: 1200px;
   min-height: 90px;
   margin: 28px auto;
@@ -107,7 +107,7 @@ p {
   margin-left: auto;
   padding: 0;
   background: transparent;
-  border-left: 2px solid #c99a50;
+  /* border-left: 2px solid #c99a50; */
 }
 
 .site-nav a {
@@ -445,6 +445,34 @@ main {
 /* =========================================
    13. SMALLER SCREENS
 ========================================= */
+@media (max-width: 1050px) {
+    .site-header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .site-nav {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 1100px) {
+    .site-header {
+        width: 90%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .site-nav {
+        margin-left: 0;
+        justify-content: center;
+        border-left: none;
+        border-top: 2px solid #c99a50;
+        padding-top: 10px;
+    }
+}
+
 @media (max-width: 750px) {
   .site-header {
     width: 94%;
