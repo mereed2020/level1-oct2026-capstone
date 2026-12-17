@@ -1,37 +1,85 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Keeper of Lost Minutes</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>The Keeper of Lost Minutes</title>
 
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <h1>The Keeper of Lost Minutes</h1>
-  <img src=""
-  <h2>Who is Oliver?</h2>
-  <p>Oliver Tickworth is a young clockmaker who has dedicated his life to finding lost moments hidden throughout the world.</p>
-  <br>
-  <hr>
-  <section>
-  <form>
-    <h2>Before you begin your journy</h2>
-    <h3>Your information will be used later in the experienece.</h3>
-    <br><br>
-    <h3>Your name</h3>
-    <button type="submit">Enter your name...</button>
-    <br><br>
-    <h3>Your current age</h3>
-    <button type="submit">Enter your age...</button>
-    <br><br>
-    <h3>Today's Date</h3>
-    <button type="date">MM/DD/YYYY</button>
-    <br><br>
-    <h3 class="continue">Continue to the story →</h3>
+    <link rel="stylesheet" href="./css/style.css"/>
+  </head>
 
-  </form>
-  </section>
-  <script src="./js/script.js" type="text/javascript" defer></script>
-</body>
+  <body>
+    <!-- Website navigation -->
+    <header class="site-header">
+      <div class="site-emblem">◷</div>
+
+      <h1 class="site-title">The Keeper of Lost Minutes</h1>
+
+      <nav class="site-nav">
+        <a href="./index.html" class="active">About</a>
+        <a href="./story.html">Story</a>
+        <a href="./interactive.html">Interactive</a>
+      </nav>
+    </header>
+
+    <!-- Main page content -->
+    <main>
+      <section class="about-panel">
+        <h1>About Oliver Tickworth</h1>
+
+        <div class="title-divider">⚙</div>
+
+        <p class="about-subtitle">
+          A curious mind. A forgotten discovery. A journey through time.
+        </p>
+
+        <!-- Visitor information -->
+        <section class="visitor-section">
+          <h2>Visitor Information</h2>
+
+          <p>Before we begin, tell us a little about yourself.</p>
+
+          <form class="visitor-fields">
+            <div class="visitor-field">
+              <label for="visitorName">Your Name:</label>
+
+              <input type="text" id="visitorName" placeholder="Enter your name"/>
+            </div>
+
+            <div class="visitor-field">
+              <label for="visitorAge">Your Age:</label>
+
+              <input type="number" id="visitorAge" placeholder="Enter your age"/>
+            </div>
+          </form>
+        </section>
+
+        <section class="about-oliver">
+          <div class="oliver-description">
+            <h2>Meet Oliver Tickworth</h2>
+
+            <p>
+              Oliver is a seventeen-year-old clockmaker with a curious mind and
+              a love for adventure.
+            </p>
+
+            <p>
+              When he discovers a mysterious pocket watch, his life changes
+              forever. What secrets does the watch hold? And why was it hidden?
+            </p>
+          </div>
+
+          <img src="./assets/images/olivernwatch.png" alt="Oliver Tickworth holding a mysterious golden pocket watch"/>
+        </section>
+
+        <!-- Continue button -->
+        <div class="continue-section">
+          <a href="./story.html" class="continue-button">
+            Continue Your Journey →
+          </a>
+        </div>
+      </section>
+    </main>
+    <script src="./js/script.js" defer></script>
+  </body>
 </html>
