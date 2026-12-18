@@ -1,5 +1,4 @@
-// Shared character-site browser script. Implementation pending for Week 8.
-// Complete the specification, test plan, and build plan before implementing.
+// Shared character-site browser script.
 
 // ===================================
 // 1. VISITOR INFORMATION AND TIMER
@@ -24,6 +23,7 @@ if (visitorForm) {
     event.preventDefault();
   });
 }
+
 if (ageInput) {
   // Load previously entered age
   ageInput.value = sessionStorage.getItem("visitorAge") || "";
@@ -50,6 +50,17 @@ if (ageInput) {
 // Get the visitor's saved information
 const savedName = sessionStorage.getItem("visitorName");
 const savedAge = sessionStorage.getItem("visitorAge");
+
+// Display the visitor's name in the welcome message
+const welcomeMessage = document.getElementById("welcomeMessage");
+
+if (welcomeMessage) {
+  if (savedName) {
+    welcomeMessage.textContent = "Welcome, " + savedName + "!";
+  } else {
+    welcomeMessage.textContent = "Welcome, Traveler!";
+  }
+}
 
 // Find the question areas
 const nameQuestion = document.getElementById("nameQuestion");
@@ -406,10 +417,223 @@ if (finishButton) {
   });
 }
 
+// ===================================
+// 6. STORY HIGHLIGHTER
+// ===================================
+
+// Get the search form and its elements
+const memorySearchForm = document.getElementById("memorySearchForm");
+const memorySearchInput = document.getElementById("memorySearchInput");
+const memoryResults = document.getElementById("memoryResults");
+const memoryCount = document.getElementById("memoryCount");
+
+// Store matching sentences and the current position
+let matchingSentences = [];
+let currentMatch = 0;
+
+// Add the highlighted keyword to a sentence
+function highlightKeyword(container, sentence, keyword) {
+  const lowerSentence = sentence.toLowerCase();
+  const lowerKeyword = keyword.toLowerCase();
+
+  let position = 0;
+
+  while (position < sentence.length) {
+    const matchPosition = lowerSentence.indexOf(lowerKeyword, position);
+
+    // No more matches: add the remaining text
+    if (matchPosition === -1) {
+      container.appendChild(document.createTextNode(sentence.slice(position)));
+      break;
+    }
+
+    // Add the text before the keyword
+    container.appendChild(
+      document.createTextNode(sentence.slice(position, matchPosition)),
+    );
+
+    // Create the highlighted keyword
+    const highlight = document.createElement("mark");
+    highlight.textContent = sentence.slice(
+      matchPosition,
+      matchPosition + keyword.length,
+    );
+
+    container.appendChild(highlight);
+
+    position = matchPosition + keyword.length;
+  }
+}
+
+// Display the current matching sentence
+function displayCurrentMatch() {
+  memoryResults.replaceChildren();
+
+  const sentence = matchingSentences[currentMatch];
+
+  // Show the current matching sentence
+  const result = document.createElement("div");
+  result.className = "archive-memory";
+
+  const heading = document.createElement("h3");
+  heading.textContent =
+    "Match " + (currentMatch + 1) + " of " + matchingSentences.length;
+
+  const paragraph = document.createElement("p");
+
+  highlightKeyword(paragraph, sentence, memorySearchInput.value.trim());
+
+  result.appendChild(heading);
+  result.appendChild(paragraph);
+
+  memoryResults.appendChild(result);
+
+  // Update the result count
+  memoryCount.textContent =
+    matchingSentences.length +
+    (matchingSentences.length === 1
+      ? " matching sentence found."
+      : " matching sentences found.");
+
+  // Add the Next Match button if more results remain
+  if (currentMatch < matchingSentences.length - 1) {
+    const nextButton = document.createElement("button");
+    nextButton.type = "button";
+    nextButton.className = "continue-button";
+    nextButton.textContent = "Next Match →";
+
+    nextButton.addEventListener("click", function () {
+      currentMatch++;
+      displayCurrentMatch();
+    });
+
+    memoryResults.appendChild(nextButton);
+  } else {
+    // The visitor has reached the final result
+    const lastMessage = document.createElement("p");
+
+    lastMessage.textContent = "You've reached the last matching sentence.";
+
+    memoryResults.appendChild(lastMessage);
+
+    // Offer to return to the first result
+    if (matchingSentences.length > 1) {
+      const restartButton = document.createElement("button");
+      restartButton.type = "button";
+      restartButton.className = "continue-button";
+      restartButton.textContent = "Return to First Match";
+
+      restartButton.addEventListener("click", function () {
+        currentMatch = 0;
+        displayCurrentMatch();
+      });
+
+      memoryResults.appendChild(restartButton);
+    }
+  }
+}
+
+// Handle the search form
+if (memorySearchForm && memorySearchInput && memoryResults && memoryCount) {
+  memorySearchForm.addEventListener("submit", async function (event) {
+    // Prevent the page from refreshing
+    event.preventDefault();
+
+    const searchText = memorySearchInput.value.trim();
+    if (!searchText) {
+    memorySearchInput.value = "";
+
+    memoryCount.textContent =
+        "Please enter a word or phrase before searching.";
+
+    memoryResults.replaceChildren();
+
+    return;
+}
+
+    // Stop the search if the input is blank
+    if (searchText.length === 0) {
+      memoryCount.textContent =
+        "Please enter a word or phrase before searching.";
+
+      memoryResults.replaceChildren();
+
+      memorySearchInput.focus();
+
+      return;
+    }
+
+    memoryCount.textContent = "Searching Oliver's story...";
+    memoryResults.replaceChildren();
+
+    try {
+      // Retrieve the Story page
+      const response = await fetch("./story.html");
+
+      if (!response.ok) {
+        throw new Error("Story page could not be loaded.");
+      }
+
+      const storyHTML = await response.text();
+
+      // Read the HTML without displaying another page
+      const parser = new DOMParser();
+      const storyDocument = parser.parseFromString(storyHTML, "text/html");
+
+      // Find the story section
+      const storySection = storyDocument.querySelector(".story-section");
+
+      if (!storySection) {
+        throw new Error("Story section could not be found.");
+      }
+
+      // Get only the paragraphs from the story
+      const paragraphs = storySection.querySelectorAll("p");
+
+      matchingSentences = [];
+      currentMatch = 0;
+
+      // Separate each paragraph into sentences
+      paragraphs.forEach(function (paragraph) {
+        const sentences =
+          paragraph.textContent.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+
+        sentences.forEach(function (sentence) {
+          sentence = sentence.trim();
+
+          if (sentence.toLowerCase().includes(searchText.toLowerCase())) {
+            matchingSentences.push(sentence);
+          }
+        });
+      });
+
+      // Handle searches with no matching sentences
+      if (matchingSentences.length === 0) {
+        memoryCount.textContent = "No matching sentences were found.";
+
+        memoryResults.replaceChildren();
+        return;
+      }
+
+      // Display the first matching sentence
+      displayCurrentMatch();
+    } catch (error) {
+      memoryCount.textContent =
+        "Something went wrong while searching the story.";
+
+      console.error(error);
+    }
+  });
+}
+
+// ===================================
+// 7. RETURN TO ABOUT PAGE
+// ===================================
+
 // Return to the About page and reset the timer
 if (reverseTime) {
   reverseTime.addEventListener("click", function () {
-    // Reset the timer to the current time and resets name and age.
+    // Reset the timer and saved visitor information
     sessionStorage.clear();
 
     // Return to the About page
@@ -417,15 +641,13 @@ if (reverseTime) {
   });
 }
 
+// ===================================
+// 8. LEAVE OLIVER'S WORLD
+// ===================================
+
 // Leave Oliver's world
 if (leaveWorld) {
   leaveWorld.addEventListener("click", function () {
     window.location.href = "https://www.google.com";
   });
-}
-
-if (score === 5) {
-  // Perfect score message
-} else {
-  // Encouragement message
 }

@@ -6,15 +6,15 @@
 
 Put small achievable tasks in dependency order. These are proposed steps, not completed-work claims or a fixed course calendar.
 
-| Order | Planned small result | What I will check before moving on |
-| --- | --- | --- |
-| 1 | Three-page content/structure and credits; shared paths | TODO |
-| 2 | Shared readable layout and navigation | TODO |
-| 3 | Three consistent records and pure normalized title search | TODO |
-| 4 | Safe reusable renderer, count, initial all-three display | TODO |
-| 5 | Nickname/query form submit, JavaScript validation, normal/invalid paths | TODO |
-| 6 | Planned regression, keyboard/layout/Console checks and repairs | TODO |
-| 7 | Eventual publication, README evidence, and explanation after Week 8 instructions | TODO |
+| Order | Planned small result                                                             | What I will check before moving on                                                      |
+| ----- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 1     | Three-page content/structure and credits; shared paths                           | index.html, story.html, interactive.html credits are at footer bottom page on all three |
+| 2     | Shared readable layout and navigation                                            | the styles.css has all navigation and layouts share on all pages                        |
+| 3     | Three consistent records and pure normalized title search                        | TODO                                                                                    |
+| 4     | Safe reusable renderer, count, initial all-three display                         | TODO                                                                                    |
+| 5     | Nickname/query form submit, JavaScript validation, normal/invalid paths          | TODO                                                                                    |
+| 6     | Planned regression, keyboard/layout/Console checks and repairs                   | TODO                                                                                    |
+| 7     | Eventual publication, README evidence, and explanation after Week 8 instructions | TODO                                                                                    |
 
 - One scope risk: TODO
 - A smaller fallback that preserves the useful core: TODO

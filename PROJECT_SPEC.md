@@ -6,10 +6,10 @@
 
 - Site title and fictional character: The keeper of Lost Minutes, Oliver Tickworth
 - Character is original / existing; source and planned credit if existing: Character is Fictional Made up and source was ChatGPT
-- Intended visitor and problem/interest: TODO
-- User story (“As a ..., I want ..., so that ...”): TODO
-- MVP — the smallest useful version: TODO
-- What I will postpone/exclude: TODO
+- Intended visitor and problem/interest: You
+- User story (“As a ..., I want ..., so that ...”): As a fiction reader, I want interactive .stories, so that can follow along
+- MVP — the smallest useful version: The story with one question.
+- What I will postpone/exclude: Custom Characters
 
 ## Exactly three pages — content and navigation plan
 
