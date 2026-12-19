@@ -304,6 +304,8 @@ main {
 }
 
 .continue-button {
+  position: relative;
+  top: 20px;
   display: inline-block;
   width: 75%;
   padding: 19px 22px;
